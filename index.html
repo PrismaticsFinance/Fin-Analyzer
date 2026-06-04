@@ -43,6 +43,13 @@
     .intro li::before { content: "→"; position: absolute; left: 0; color: var(--blue); font-weight: 600; }
     .intro .footnote { font-size: 12px; color: var(--faint); margin-top: 4px; }
 
+    /* ── Sample data banner ── */
+    .sample-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #EFF6FF; border: 1.5px solid #BFDBFE; border-radius: var(--radius); padding: 14px 18px; margin-bottom: 28px; flex-wrap: wrap; }
+    .sample-banner-text { font-size: 13.5px; color: #1E40AF; line-height: 1.45; }
+    .sample-banner-text strong { font-weight: 600; }
+    .btn-sample { display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px; background: #2563EB; color: #fff; border: none; border-radius: 7px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background 0.12s; }
+    .btn-sample:hover { background: #1D4ED8; }
+
     /* ── Section ── */
     .section { margin-bottom: 28px; }
     .section-label { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
@@ -140,6 +147,17 @@
       <li><strong>Anomaly scan</strong> — z-score outliers, duplicates, round-number entries, vendor concentration</li>
     </ul>
     <p class="footnote">Zero backend. Your CSV goes directly to Claude (Anthropic). Prismatics never sees or stores your data.</p>
+  </div>
+
+  <!-- Sample data download -->
+  <div class="sample-banner">
+    <div class="sample-banner-text">
+      <strong>Don't have a QuickBooks export handy?</strong><br>
+      Download our sample GL — a fictional $15M-ARR professional services company with 5 seeded anomalies to find.
+    </div>
+    <a class="btn-sample" href="https://raw.githubusercontent.com/PrismaticsFinance/Fin-Analyzer/main/tests/synthetic_gl.csv" download="sample-gl.csv">
+      ↓ Download sample GL (CSV)
+    </a>
   </div>
 
   <!-- Q1: Industry -->
