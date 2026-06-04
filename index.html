@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prismatics Finance Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #F5F4EF;
+      --card:     #FFFFFF;
+      --border:   #E8E6DF;
+      --text:     #1A1A1A;
+      --muted:    #6B6F7A;
+      --faint:    #9B9FA8;
+      --blue:     #2563EB;
+      --blue-bg:  rgba(37,99,235,0.08);
+      --blue-bd:  rgba(37,99,235,0.22);
+      --green:    #16A34A;
+      --radius:   10px;
+    }
+
+    html, body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; }
+
+    /* ── Layout ── */
+    .shell { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    /* ── Header ── */
+    .header { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; }
+    .logo-mark svg { display: block; }
+    .header-text h1 { font-size: 17px; font-weight: 600; color: var(--text); }
+    .header-text p  { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    /* ── Section ── */
+    .section { margin-bottom: 28px; }
+    .section-label { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+
+    /* ── Chip options (industry, threshold, revenue) ── */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 8px 16px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--card); font-family: inherit; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; transition: all 0.12s; user-select: none; }
+    .chip:hover { border-color: #C8C4BB; color: var(--text); }
+    .chip.selected { border-color: var(--blue); background: var(--blue-bg); color: var(--blue); font-weight: 600; }
+
+    /* ── Industry cards (with icon) ── */
+    .industry-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .ind-chip { padding: 14px 16px; border-radius: var(--radius); border: 1.5px solid var(--border); background: var(--card); font-family: inherit; cursor: pointer; transition: all 0.12s; text-align: left; user-select: none; }
+    .ind-chip:hover { border-color: #C8C4BB; }
+    .ind-chip.selected { border-color: var(--blue); background: var(--blue-bg); }
+    .ind-chip .ind-icon { font-size: 22px; margin-bottom: 6px; display: block; }
+    .ind-chip .ind-label { font-size: 13px; font-weight: 600; color: var(--text); display: block; }
+    .ind-chip .ind-sub   { font-size: 11px; color: var(--faint); display: block; margin-top: 2px; }
+    .ind-chip.selected .ind-label { color: var(--blue); }
+
+    /* ── Skip checkboxes ── */
+    .skip-list { display: flex; flex-direction: column; gap: 8px; }
+    .skip-item { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .skip-item input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer; flex-shrink: 0; }
+    .skip-item label { font-size: 14px; color: var(--text); cursor: pointer; }
+    .skip-custom { width: 100%; margin-top: 4px; padding: 9px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 14px; color: var(--text); background: var(--card); outline: none; }
+    .skip-custom:focus { border-color: var(--blue); }
+    .skip-custom::placeholder { color: var(--faint); }
+
+    /* ── Prompt preview ── */
+    .prompt-section { margin-top: 32px; border-top: 1px solid var(--border); padding-top: 28px; }
+    .prompt-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 12px; }
+    .prompt-header h2 { font-size: 14px; font-weight: 600; color: var(--text); }
+    .prompt-meta { font-size: 12px; color: var(--faint); }
+
+    .prompt-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; max-height: 280px; overflow-y: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+    .prompt-box .highlight { color: var(--blue); font-weight: 500; }
+
+    /* ── Action row ── */
+    .action-row { display: flex; gap: 10px; margin-top: 16px; align-items: center; flex-wrap: wrap; }
+    .btn-copy { display: inline-flex; align-items: center; gap: 7px; padding: 11px 22px; background: var(--blue); color: #fff; border: none; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.12s, transform 0.12s; }
+    .btn-copy:hover { background: #1D4ED8; transform: translateY(-1px); }
+    .btn-copy.done { background: var(--green); }
+    .btn-open { display: inline-flex; align-items: center; gap: 7px; padding: 11px 22px; background: var(--card); color: var(--text); border: 1.5px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; transition: background 0.12s; }
+    .btn-open:hover { background: var(--bg); }
+    .action-note { font-size: 12px; color: var(--faint); margin-left: 4px; }
+
+    /* ── Divider ── */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+    /* ── How to use steps ── */
+    .how { display: flex; gap: 28px; flex-wrap: wrap; }
+    .how-step { display: flex; gap: 12px; flex: 1; min-width: 180px; }
+    .how-num { width: 24px; height: 24px; border-radius: 50%; background: var(--text); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .how-body { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .how-body strong { color: var(--text); font-weight: 600; }
+
+    /* ── Footer ── */
+    .footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-left { font-size: 12px; color: var(--faint); }
+    .footer-right a { font-size: 12px; color: var(--blue); text-decoration: none; font-weight: 500; }
+  </style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-mark">
+      <svg width="34" height="20" viewBox="0 10 270 140">
+        <line x1="10" y1="80" x2="58" y2="80" stroke="#9B9FA8" stroke-width="2.5"/>
+        <polygon points="58,30 58,130 148,80" fill="rgba(0,0,0,0.06)" stroke="rgba(0,0,0,0.18)" stroke-width="1.2"/>
+        <line x1="148" y1="80" x2="256" y2="24"  stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/><circle cx="256" cy="24"  r="4.5" fill="#4F46E5"/>
+        <line x1="148" y1="80" x2="256" y2="45"  stroke="#0EA5E9" stroke-width="3" stroke-linecap="round"/><circle cx="256" cy="45"  r="4.5" fill="#0EA5E9"/>
+        <line x1="148" y1="80" x2="256" y2="66"  stroke="#06B6D4" stroke-width="3" stroke-linecap="round"/><circle cx="256" cy="66"  r="4.5" fill="#06B6D4"/>
+        <line x1="148" y1="80" x2="256" y2="88"  stroke="#10B981" stroke-width="3" stroke-linecap="round"/><circle cx="256" cy="88"  r="4.5" fill="#10B981"/>
+        <line x1="148" y1="80" x2="256" y2="112" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/><circle cx="256" cy="112" r="4.5" fill="#F59E0B"/>
+        <line x1="148" y1="80" x2="256" y2="136" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/><circle cx="256" cy="136" r="4.5" fill="#F97316"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>Prismatics Finance Analyzer</h1>
+      <p>Answer four questions — get a prompt calibrated to your business.</p>
+    </div>
+  </div>
+
+  <!-- Q1: Industry -->
+  <div class="section">
+    <div class="section-label">Industry</div>
+    <div class="industry-chips" id="industryGroup">
+      <button class="ind-chip" data-val="saas" onclick="pick('industry','saas',this)">
+        <span class="ind-icon">💻</span>
+        <span class="ind-label">SaaS / Tech</span>
+        <span class="ind-sub">COGS typically 20–35%</span>
+      </button>
+      <button class="ind-chip" data-val="retail" onclick="pick('industry','retail',this)">
+        <span class="ind-icon">🛒</span>
+        <span class="ind-label">Retail / E-commerce</span>
+        <span class="ind-sub">COGS typically 50–70%</span>
+      </button>
+      <button class="ind-chip" data-val="services" onclick="pick('industry','services',this)">
+        <span class="ind-icon">🏢</span>
+        <span class="ind-label">Professional Services</span>
+        <span class="ind-sub">Consulting, agency, legal</span>
+      </button>
+      <button class="ind-chip" data-val="healthcare" onclick="pick('industry','healthcare',this)">
+        <span class="ind-icon">🏥</span>
+        <span class="ind-label">Healthcare</span>
+        <span class="ind-sub">Clinics, health tech</span>
+      </button>
+      <button class="ind-chip" data-val="manufacturing" onclick="pick('industry','manufacturing',this)">
+        <span class="ind-icon">🏭</span>
+        <span class="ind-label">Manufacturing</span>
+        <span class="ind-sub">COGS typically 60–80%</span>
+      </button>
+      <button class="ind-chip" data-val="other" onclick="pick('industry','other',this)">
+        <span class="ind-icon">📊</span>
+        <span class="ind-label">Other</span>
+        <span class="ind-sub">Use default thresholds</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Q2: Minimum threshold -->
+  <div class="section">
+    <div class="section-label">Minimum transaction amount to flag</div>
+    <div class="chips" id="thresholdGroup">
+      <button class="chip" data-val="500"   onclick="pick('threshold','500',this)">$500</button>
+      <button class="chip" data-val="1000"  onclick="pick('threshold','1000',this)">$1,000</button>
+      <button class="chip selected" data-val="5000"  onclick="pick('threshold','5000',this)">$5,000</button>
+      <button class="chip" data-val="10000" onclick="pick('threshold','10000',this)">$10,000</button>
+      <button class="chip" data-val="25000" onclick="pick('threshold','25000',this)">$25,000</button>
+    </div>
+  </div>
+
+  <!-- Q3: Revenue -->
+  <div class="section">
+    <div class="section-label">Approximate monthly revenue</div>
+    <div class="chips" id="revenueGroup">
+      <button class="chip" data-val="small"  onclick="pick('revenue','small',this)">Under $500K</button>
+      <button class="chip selected" data-val="mid"    onclick="pick('revenue','mid',this)">$500K – $2M</button>
+      <button class="chip" data-val="growth" onclick="pick('revenue','growth',this)">$2M – $10M</button>
+      <button class="chip" data-val="large"  onclick="pick('revenue','large',this)">$10M +</button>
+    </div>
+  </div>
+
+  <!-- Q4: Skip accounts -->
+  <div class="section">
+    <div class="section-label">Skip these accounts (optional)</div>
+    <div class="skip-list">
+      <label class="skip-item">
+        <input type="checkbox" id="skip-reimbursements" onchange="buildPrompt()"/>
+        <label for="skip-reimbursements">Employee expense reimbursements</label>
+      </label>
+      <label class="skip-item">
+        <input type="checkbox" id="skip-interco" onchange="buildPrompt()"/>
+        <label for="skip-interco">Inter-company / intercompany transfers</label>
+      </label>
+      <label class="skip-item">
+        <input type="checkbox" id="skip-owner" onchange="buildPrompt()"/>
+        <label for="skip-owner">Owner draws / distributions</label>
+      </label>
+      <input type="text" class="skip-custom" id="skip-custom"
+             placeholder="Other accounts to skip (comma-separated)…"
+             oninput="buildPrompt()" />
+    </div>
+  </div>
+
+  <!-- Prompt preview -->
+  <div class="prompt-section">
+    <div class="prompt-header">
+      <h2>Your analysis prompt</h2>
+      <span class="prompt-meta" id="promptMeta">Calibrated for: default · $5,000 threshold · $500K–$2M</span>
+    </div>
+    <div class="prompt-box" id="promptBox"></div>
+
+    <div class="action-row">
+      <button class="btn-copy" id="copyBtn" onclick="copyPrompt()">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M3 11V3a1 1 0 011-1h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Copy Prompt
+      </button>
+      <a class="btn-open" href="https://claude.ai/new" target="_blank" rel="noopener">
+        Open Claude
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <span class="action-note">Paste the prompt · Attach your QB CSV · Send</span>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- How to use -->
+  <div class="how">
+    <div class="how-step">
+      <div class="how-num">1</div>
+      <div class="how-body"><strong>Export your QuickBooks GL</strong><br/>Reports → Custom Transaction Detail → Export as CSV. Any date range works.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">2</div>
+      <div class="how-body"><strong>Copy and paste the prompt above</strong><br/>Open claude.ai, start a new conversation, paste the prompt as your first message.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">3</div>
+      <div class="how-body"><strong>Attach your CSV and send</strong><br/>Use the 📎 icon to attach the file. Claude will return P&amp;L, vendor spend, and anomalies.</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span class="footer-left">Prismatics · Your data goes directly to Claude — we never see it.</span>
+    <a href="https://prismatics.io" class="footer-right">About Prismatics →</a>
+  </div>
+
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────────
+const state = {
+  industry:  'other',
+  threshold: '5000',
+  revenue:   'mid',
+};
+
+// ── Industry config ────────────────────────────────────────────────────────
+const INDUSTRY = {
+  saas: {
+    label: 'SaaS / Tech',
+    cogsWarn: 35,
+    payrollWarn: 65,
+    softwareWarn: 25,
+    marketingWarn: 20,
+    context: 'This is a SaaS / technology company. COGS is typically 20–35% (flag above 40%). Software & hosting costs are expected to be significant.',
+  },
+  retail: {
+    label: 'Retail / E-commerce',
+    cogsWarn: 75,
+    payrollWarn: 35,
+    softwareWarn: 10,
+    marketingWarn: 15,
+    context: 'This is a retail / e-commerce company. COGS is typically 50–70% (flag above 75%). Inventory and fulfilment costs are normal operating expenses.',
+  },
+  services: {
+    label: 'Professional Services',
+    cogsWarn: 60,
+    payrollWarn: 70,
+    softwareWarn: 15,
+    marketingWarn: 15,
+    context: 'This is a professional services company (consulting, agency, or legal). Payroll up to 70% of revenue is expected. COGS reflects billable labour.',
+  },
+  healthcare: {
+    label: 'Healthcare',
+    cogsWarn: 55,
+    payrollWarn: 60,
+    softwareWarn: 10,
+    marketingWarn: 10,
+    context: 'This is a healthcare company. Payroll is the dominant expense. Flag any unusual vendor payments in Facilities or Equipment given regulatory context.',
+  },
+  manufacturing: {
+    label: 'Manufacturing',
+    cogsWarn: 80,
+    payrollWarn: 40,
+    softwareWarn: 8,
+    marketingWarn: 10,
+    context: 'This is a manufacturing / distribution company. COGS is typically 60–80% (flag above 82%). Raw materials and logistics are expected line items.',
+  },
+  other: {
+    label: 'General',
+    cogsWarn: 60,
+    payrollWarn: 60,
+    softwareWarn: 20,
+    marketingWarn: 25,
+    context: '',
+  },
+};
+
+const REVENUE_LABEL = { small: 'Under $500K', mid: '$500K–$2M', growth: '$2M–$10M', large: '$10M+' };
+
+// ── Chip picker ────────────────────────────────────────────────────────────
+function pick(key, val, el) {
+  state[key] = val;
+  el.closest('[id]').querySelectorAll('.chip,.ind-chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  buildPrompt();
+}
+
+// ── Prompt builder ─────────────────────────────────────────────────────────
+function buildPrompt() {
+  const ind   = INDUSTRY[state.industry] || INDUSTRY.other;
+  const thr   = parseInt(state.threshold, 10);
+  const thrFmt = thr >= 1000 ? '$' + (thr/1000).toFixed(thr % 1000 === 0 ? 0 : 1) + ',000' : '$' + thr;
+
+  // Build skip list
+  const skips = [];
+  if (document.getElementById('skip-reimbursements').checked) skips.push('Employee expense reimbursements');
+  if (document.getElementById('skip-interco').checked)        skips.push('Inter-company / intercompany transfers');
+  if (document.getElementById('skip-owner').checked)          skips.push('Owner draws / distributions');
+  const custom = document.getElementById('skip-custom').value.trim();
+  if (custom) skips.push(...custom.split(',').map(s => s.trim()).filter(Boolean));
+
+  const skipLine = skips.length
+    ? `\nSkip these accounts entirely in all steps — do not flag or include them in any totals:\n${skips.map(s => `  - ${s}`).join('\n')}\n`
+    : '';
+
+  const industryCtx = ind.context ? `\nContext: ${ind.context}\n` : '';
+
+  const prompt = `You are a finance analyst using the Prismatics Finance Analyzer.
+The user has uploaded a QuickBooks GL export (CSV or Excel).
+${industryCtx}${skipLine}
+## Step 1 — Parse
+Identify: transaction date, account name, vendor/payee, amount (debit/credit), memo. Handle any QB export format — column names vary. For separate Debit/Credit columns, treat Debit as spend and Credit as reversal.
+Report: column mapping detected, date range, total transaction count.
+
+## Step 2 — Anomaly detection
+
+**Do not flag individual transactions below ${thrFmt}.**
+
+**A. Z-score outliers (leave-one-out)**
+For each (account, vendor) pair with ≥5 transactions: for each transaction, compute mean and std of all OTHER transactions in the pair (leave-one-out). Flag |z| > 3.0. Severity: high if |z| > 5.0, medium otherwise. Include: z_score, peer_avg, peer_count.
+
+**B. Duplicate entries**
+Same account + same vendor + same amount (±$0.01) posted within 3 days. Severity: high.
+
+**C. Round-number entries**
+Amount ≥ ${thrFmt} AND divisible by ${thr >= 5000 ? '$5,000' : '$1,000'}. Severity: low.
+
+**D. Vendor concentration**
+One vendor > 80% of an account's spend AND the account had > 3 distinct vendors. Severity: medium.
+
+## Step 3 — P&L Summary
+Group accounts by keywords:
+- Revenue: revenue, income, sales, fees
+- COGS: cost of goods, cost of sales, cogs, direct cost
+- Payroll: payroll, salary, wages, compensation, benefits, 401k, bonus
+- Software & Tech: software, saas, subscription, cloud, aws, azure, hosting
+- Marketing: marketing, advertising, ads, pr, events, sponsorship
+- Facilities: rent, lease, utilities, office, facilities
+- Professional Services: legal, accounting, audit, consulting, advisory
+- Other OpEx: everything else
+
+Gross Profit = Revenue − COGS · EBITDA = Gross Profit − Total OpEx.
+If ≥2 months: show current vs prior, flag > 15% MoM change with ⚠.
+
+Industry thresholds — flag (⚠) if exceeded:
+- COGS > ${ind.cogsWarn}% of revenue
+- Payroll > ${ind.payrollWarn}% of revenue
+- Software & Tech > ${ind.softwareWarn}% of revenue
+- Marketing > ${ind.marketingWarn}% of revenue
+
+## Step 4 — Top Vendor Spend
+Expense accounts only. Top 10 vendors by spend: total, % of OpEx, MoM change. Flag (⚠): > 50% MoM spike or > 30% of total OpEx.
+
+## Step 5 — Expense Ratios
+Each category as % of revenue. Use thresholds above.
+
+## Step 6 — Output
+1. Executive summary (3 sentences): date range + count, P&L headline, most critical finding.
+2. P&L table
+3. Top 10 vendors table
+4. Expense ratios table
+5. Anomaly list (high → medium → low, then by amount): Severity | Detector | Date | Amount | Account | Vendor | Finding
+
+Hard rules: never invent numbers. Cite source rows for anomalies. If account doesn't fit a bucket, use Other OpEx. If no anomalies: state so clearly.
+
+---
+Want this automated daily with cross-system reporting? → prismatics.io/signup`;
+
+  // Render with syntax-like highlights
+  document.getElementById('promptBox').textContent = prompt;
+
+  // Update meta label
+  document.getElementById('promptMeta').textContent =
+    `Calibrated for: ${ind.label} · ${thrFmt} threshold · ${REVENUE_LABEL[state.revenue]}`;
+}
+
+// ── Copy ───────────────────────────────────────────────────────────────────
+function copyPrompt() {
+  const text = document.getElementById('promptBox').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.classList.add('done');
+    btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Copied`;
+    setTimeout(() => {
+      btn.classList.remove('done');
+      btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M3 11V3a1 1 0 011-1h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Copy Prompt`;
+    }, 2500);
+  });
+}
+
+// ── Init ───────────────────────────────────────────────────────────────────
+buildPrompt();
+</script>
+</body>
+</html>

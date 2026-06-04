@@ -1,0 +1,123 @@
+Date,Transaction Type,Num,Name,Account,Memo/Description,Amount
+04/01/2026,Journal Entry,TXN-1007,Client Portfolio,Services Revenue,Monthly retainer,75091.94
+04/01/2026,Journal Entry,TXN-1009,Client Portfolio,Services Revenue,Monthly retainer,90521.09
+04/01/2026,Journal Entry,TXN-1088,Office Landlord LLC,Rent & Facilities,,14800.00
+04/03/2026,Journal Entry,TXN-1030,Contractor Pool,Cost of Sales,Delivery,48527.63
+04/03/2026,Journal Entry,TXN-1037,Contractor Pool,Cost of Sales,Delivery,42619.14
+04/03/2026,Journal Entry,TXN-1060,Acme Cloud,Software Subscriptions,,8527.89
+04/03/2026,Journal Entry,TXN-1106,Corporate Travel,Travel & Entertainment,,1422.70
+04/04/2026,Journal Entry,TXN-1004,Client Portfolio,Services Revenue,Monthly retainer,94331.08
+04/04/2026,Journal Entry,TXN-1074,Digital Agency,Marketing & Advertising,Performance marketing,11354.39
+04/04/2026,Journal Entry,TXN-1077,LinkedIn Ads,Marketing & Advertising,,4610.90
+04/05/2026,Journal Entry,TXN-1053,Gusto Payroll,Payroll & Benefits,401k match,9794.64
+04/05/2026,Journal Entry,TXN-1059,Acme Cloud,Software Subscriptions,,8404.76
+04/05/2026,Journal Entry,TXN-1109,Corporate Travel,Travel & Entertainment,,1533.82
+04/06/2026,Journal Entry,TXN-1038,Contractor Pool,Cost of Sales,Delivery,40819.36
+04/06/2026,Journal Entry,TXN-1078,Content Studio,Marketing & Advertising,,4253.72
+04/08/2026,Journal Entry,TXN-1003,Client Portfolio,Services Revenue,Monthly retainer,76604.75
+04/08/2026,Journal Entry,TXN-1008,Client Portfolio,Services Revenue,Monthly retainer,88676.72
+04/08/2026,Journal Entry,TXN-1039,Cloud Infrastructure,Cost of Sales,AWS production,38980.41
+04/08/2026,Journal Entry,TXN-1054,Health Insurance Co,Payroll & Benefits,Group health,20979.96
+04/09/2026,Journal Entry,TXN-1032,Contractor Pool,Cost of Sales,Delivery,38881.85
+04/10/2026,Journal Entry,TXN-1100,Apex Accounting,Legal & Professional,,8200.00
+04/12/2026,Journal Entry,TXN-1034,Contractor Pool,Cost of Sales,Delivery,36526.50
+04/12/2026,Journal Entry,TXN-1067,Acme Cloud,Software Subscriptions,Annual enterprise license,42000.00
+04/13/2026,Journal Entry,TXN-1065,TechStack Inc,Software Subscriptions,,3164.49
+04/14/2026,Journal Entry,TXN-1064,Datadog,Software Subscriptions,,2619.28
+04/14/2026,Journal Entry,TXN-1068,Acme Cloud,Software Subscriptions,Annual enterprise license,42000.00
+04/15/2026,Journal Entry,TXN-1012,Client Portfolio,Services Revenue,Monthly retainer,91445.77
+04/15/2026,Journal Entry,TXN-1051,Gusto Payroll,Payroll & Benefits,Bi-monthly payroll,223270.25
+04/15/2026,Journal Entry,TXN-1066,TechStack Inc,Software Subscriptions,,3108.73
+04/16/2026,Journal Entry,TXN-1107,Corporate Travel,Travel & Entertainment,,3321.66
+04/16/2026,Journal Entry,TXN-1110,Chubb Business Insurance,Insurance,,4800.00
+04/17/2026,Journal Entry,TXN-1092,Office Supplies Plus,Rent & Facilities,,1542.95
+04/17/2026,Journal Entry,TXN-1112,Various,Miscellaneous Expense,,1097.95
+04/18/2026,Journal Entry,TXN-1011,Client Portfolio,Services Revenue,Monthly retainer,85844.15
+04/18/2026,Journal Entry,TXN-1075,Digital Agency,Marketing & Advertising,Performance marketing,11451.23
+04/18/2026,Journal Entry,TXN-1111,Various,Miscellaneous Expense,,532.10
+04/19/2026,Journal Entry,TXN-1006,Client Portfolio,Services Revenue,Monthly retainer,85923.42
+04/21/2026,Journal Entry,TXN-1001,Client Portfolio,Services Revenue,Monthly retainer,75673.93
+04/21/2026,Journal Entry,TXN-1062,Salesforce,Software Subscriptions,,4132.00
+04/22/2026,Journal Entry,TXN-1035,Contractor Pool,Cost of Sales,Delivery,34407.47
+04/22/2026,Journal Entry,TXN-1063,GitHub Enterprise,Software Subscriptions,,1800.00
+04/23/2026,Journal Entry,TXN-1010,Client Portfolio,Services Revenue,Monthly retainer,93446.19
+04/24/2026,Journal Entry,TXN-1002,Client Portfolio,Services Revenue,Monthly retainer,81075.97
+04/24/2026,Journal Entry,TXN-1079,Events Platform,Marketing & Advertising,,3100.68
+04/25/2026,Journal Entry,TXN-1014,Client Portfolio,Services Revenue,Monthly retainer,98592.04
+04/25/2026,Journal Entry,TXN-1029,Contractor Pool,Cost of Sales,Delivery,34945.31
+04/25/2026,Journal Entry,TXN-1076,Digital Agency,Marketing & Advertising,Performance marketing,11297.35
+04/25/2026,Journal Entry,TXN-1089,City Utilities,Rent & Facilities,,1764.62
+04/25/2026,Journal Entry,TXN-1090,Cleaning Services,Rent & Facilities,,1200.00
+04/25/2026,Journal Entry,TXN-1108,Corporate Travel,Travel & Entertainment,,2585.04
+04/26/2026,Journal Entry,TXN-1013,Client Portfolio,Services Revenue,Monthly retainer,100686.91
+04/26/2026,Journal Entry,TXN-1099,Apex Accounting,Legal & Professional,,8200.00
+04/27/2026,Journal Entry,TXN-1033,Contractor Pool,Cost of Sales,Delivery,36755.97
+04/27/2026,Journal Entry,TXN-1098,Orion Legal Group,Legal & Professional,,12400.00
+04/28/2026,Journal Entry,TXN-1031,Contractor Pool,Cost of Sales,Delivery,30424.03
+04/28/2026,Journal Entry,TXN-1061,Acme Cloud,Software Subscriptions,,8204.82
+04/29/2026,Journal Entry,TXN-1005,Client Portfolio,Services Revenue,Monthly retainer,89997.10
+04/29/2026,Journal Entry,TXN-1105,Corporate Travel,Travel & Entertainment,,2675.13
+04/30/2026,Journal Entry,TXN-1036,Contractor Pool,Cost of Sales,Delivery,44405.14
+04/30/2026,Journal Entry,TXN-1052,Gusto Payroll,Payroll & Benefits,Bi-monthly payroll,219642.78
+04/30/2026,Journal Entry,TXN-1091,Security Systems Co,Rent & Facilities,,780.00
+04/30/2026,Journal Entry,TXN-1101,Sterling Law LLC,Legal & Professional,Q1 compliance review,15000.00
+05/01/2026,Journal Entry,TXN-1070,Salesforce,Software Subscriptions,,4236.06
+05/01/2026,Journal Entry,TXN-1093,Office Landlord LLC,Rent & Facilities,,14800.00
+05/01/2026,Journal Entry,TXN-1095,Cleaning Services,Rent & Facilities,,1200.00
+05/02/2026,Journal Entry,TXN-1028,Client Portfolio,Services Revenue,Monthly retainer,93821.69
+05/02/2026,Journal Entry,TXN-1103,Orion Legal Group,Legal & Professional,,7400.00
+05/03/2026,Journal Entry,TXN-1047,Contractor Pool,Cost of Sales,Delivery,33063.59
+05/03/2026,Journal Entry,TXN-1071,TechStack Inc,Software Subscriptions,Platform expansion Q2,25000.00
+05/04/2026,Journal Entry,TXN-1018,Client Portfolio,Services Revenue,Monthly retainer,75060.61
+05/04/2026,Journal Entry,TXN-1019,Client Portfolio,Services Revenue,Monthly retainer,83846.32
+05/04/2026,Journal Entry,TXN-1096,Security Systems Co,Rent & Facilities,,780.00
+05/04/2026,Journal Entry,TXN-1120,Various,Miscellaneous Expense,,598.32
+05/07/2026,Journal Entry,TXN-1027,Client Portfolio,Services Revenue,Monthly retainer,95250.87
+05/07/2026,Journal Entry,TXN-1085,Events Platform,Marketing & Advertising,,2522.27
+05/08/2026,Journal Entry,TXN-1086,Digital Agency,Marketing & Advertising,Q2 campaign — brand relaunch,68000.00
+05/08/2026,Journal Entry,TXN-1102,Apex Accounting,Legal & Professional,,8200.00
+05/08/2026,Journal Entry,TXN-1104,TechAdvisors LLC,Legal & Professional,,2800.00
+05/09/2026,Journal Entry,TXN-1016,Client Portfolio,Services Revenue,Monthly retainer,77130.82
+05/09/2026,Journal Entry,TXN-1080,Digital Agency,Marketing & Advertising,Performance marketing,11760.64
+05/10/2026,Journal Entry,TXN-1072,TechStack Inc,Software Subscriptions,Add-on modules,28000.00
+05/11/2026,Journal Entry,TXN-1043,Contractor Pool,Cost of Sales,Delivery,48228.45
+05/11/2026,Journal Entry,TXN-1046,Contractor Pool,Cost of Sales,Delivery,37627.95
+05/12/2026,Journal Entry,TXN-1020,Client Portfolio,Services Revenue,Monthly retainer,91922.96
+05/12/2026,Journal Entry,TXN-1201,GitHub Enterprise,Software Subscriptions,,1800.00
+05/13/2026,Journal Entry,TXN-1040,Contractor Pool,Cost of Sales,Delivery,34478.75
+05/13/2026,Journal Entry,TXN-1058,Health Insurance Co,Payroll & Benefits,Group health,19447.99
+05/14/2026,Journal Entry,TXN-1057,Gusto Payroll,Payroll & Benefits,401k match,11693.47
+05/14/2026,Journal Entry,TXN-1113,Corporate Travel,Travel & Entertainment,,3707.34
+05/14/2026,Journal Entry,TXN-1202,Datadog,Software Subscriptions,,2600.00
+05/15/2026,Journal Entry,TXN-1022,Client Portfolio,Services Revenue,Monthly retainer,89695.53
+05/15/2026,Journal Entry,TXN-1055,Gusto Payroll,Payroll & Benefits,Bi-monthly payroll,218084.66
+05/15/2026,Journal Entry,TXN-1118,Chubb Business Insurance,Insurance,,4800.00
+05/18/2026,Journal Entry,TXN-1024,Client Portfolio,Services Revenue,Monthly retainer,81674.88
+05/18/2026,Journal Entry,TXN-1042,Contractor Pool,Cost of Sales,Delivery,33270.76
+05/18/2026,Journal Entry,TXN-1069,Acme Cloud,Software Subscriptions,,8580.39
+05/18/2026,Journal Entry,TXN-1073,TechStack Inc,Software Subscriptions,User seats expansion,19000.00
+05/20/2026,Journal Entry,TXN-1094,City Utilities,Rent & Facilities,,1829.66
+05/21/2026,Journal Entry,TXN-1025,Client Portfolio,Services Revenue,Monthly retainer,92411.15
+05/21/2026,Journal Entry,TXN-1050,Cloud Infrastructure,Cost of Sales,AWS production,40995.39
+05/21/2026,Journal Entry,TXN-1083,LinkedIn Ads,Marketing & Advertising,,4617.82
+05/21/2026,Journal Entry,TXN-1084,Content Studio,Marketing & Advertising,,4307.66
+05/22/2026,Journal Entry,TXN-1117,Corporate Travel,Travel & Entertainment,,2889.68
+05/23/2026,Journal Entry,TXN-1015,Client Portfolio,Services Revenue,Monthly retainer,85946.28
+05/23/2026,Journal Entry,TXN-1049,Contractor Pool,Cost of Sales,Delivery,35552.27
+05/23/2026,Journal Entry,TXN-1116,Corporate Travel,Travel & Entertainment,,2010.46
+05/24/2026,Journal Entry,TXN-1115,Corporate Travel,Travel & Entertainment,,2993.66
+05/25/2026,Journal Entry,TXN-1044,Contractor Pool,Cost of Sales,Delivery,29342.51
+05/25/2026,Journal Entry,TXN-1081,Digital Agency,Marketing & Advertising,Performance marketing,10650.11
+05/26/2026,Journal Entry,TXN-1021,Client Portfolio,Services Revenue,Monthly retainer,73433.86
+05/27/2026,Journal Entry,TXN-1045,Contractor Pool,Cost of Sales,Delivery,28770.41
+05/28/2026,Journal Entry,TXN-1026,Client Portfolio,Services Revenue,Monthly retainer,83933.96
+05/29/2026,Journal Entry,TXN-1056,Gusto Payroll,Payroll & Benefits,Bi-monthly payroll,221205.21
+05/29/2026,Journal Entry,TXN-1119,Various,Miscellaneous Expense,,814.06
+05/30/2026,Journal Entry,TXN-1023,Client Portfolio,Services Revenue,Monthly retainer,84491.63
+05/30/2026,Journal Entry,TXN-1041,Contractor Pool,Cost of Sales,Delivery,43359.99
+05/30/2026,Journal Entry,TXN-1082,Digital Agency,Marketing & Advertising,Performance marketing,10548.98
+05/30/2026,Journal Entry,TXN-1097,Office Supplies Plus,Rent & Facilities,,1154.09
+05/30/2026,Journal Entry,TXN-1114,Corporate Travel,Travel & Entertainment,,2602.17
+05/31/2026,Journal Entry,TXN-1017,Client Portfolio,Services Revenue,Monthly retainer,97195.31
+05/31/2026,Journal Entry,TXN-1048,Contractor Pool,Cost of Sales,Delivery,41612.32
+05/31/2026,Journal Entry,TXN-1087,PeakMedia,Marketing & Advertising,Sponsorship,25000.00
